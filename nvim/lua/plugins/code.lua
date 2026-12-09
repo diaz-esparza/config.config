@@ -15,6 +15,18 @@ return {
   },
 
   {
+    "junegunn/vim-easy-align",
+    init = function()
+      vim.g.easy_align_delimiters = {
+        [":"] = { pattern = ":", left_margin = 0, right_margin = 1, stick_to_left = 0 },
+      }
+    end,
+    keys = {
+      { "ga", "<Plug>(EasyAlign)", mode = { "n", "x" }, desc = "Align text" },
+    },
+  },
+
+  {
     "Vigemus/iron.nvim",
     ft = { "python", "r", "sh" },
     config = function()

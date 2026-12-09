@@ -18,6 +18,7 @@ return {
   },
   {
     "nvim-treesitter/nvim-treesitter",
+    branch = "master", -- Keep the API used by the configs.setup call below.
     build = ":TSUpdate",
     opts = {
       ensure_installed = {
