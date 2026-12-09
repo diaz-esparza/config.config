@@ -2,13 +2,7 @@ return {
     { import = "nvchad.blink.lazyspec" },
     {
         "Saghen/blink.cmp",
-        opts = function(_, opts)
-            if not opts.keymap then
-                opts.keymap = {}
-            end
-            opts.keymap["<Tab>"] = { "select_next", "fallback" }
-            opts.keymap["<S-Tab>"] = { "select_prev", "fallback" }
-        end,
+        opts = require "configs.blink",
     },
     {
         "williamboman/mason.nvim",
