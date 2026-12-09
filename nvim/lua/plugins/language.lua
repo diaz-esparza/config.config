@@ -6,14 +6,14 @@ return {
     {
         "neovim/nvim-lspconfig",
         config = function()
-            require "configs.lsp"
+            require("configs.lsp").setup()
         end,
     },
     {
         "nvimtools/none-ls.nvim",
-        ft = { "python", "lua", "sql", "r", "sh", "c", "cpp", "markdown" },
+        event = { "BufReadPre", "BufNewFile" },
         opts = function()
-            return require "configs.null-ls"
+            return require("configs.lsp.null-ls").opts()
         end,
     },
     {
@@ -21,28 +21,7 @@ return {
         branch = "master", -- Keep the API used by the configs.setup call below.
         build = ":TSUpdate",
         opts = {
-            ensure_installed = {
-                "vim",
-                "lua",
-                "vimdoc",
-                "markdown",
-                "markdown_inline",
-                "r",
-                "python",
-                "c",
-                "cpp",
-                "java",
-                "kotlin",
-                "csv",
-                "json",
-                "html",
-                "css",
-                "php",
-                "bash",
-                "javascript",
-                "typescript",
-                "caddy",
-            },
+            auto_install = true,
         },
         config = function(_, opts)
             require("nvim-treesitter.configs").setup(opts)

@@ -6,20 +6,16 @@ return {
     },
     {
         "williamboman/mason.nvim",
-        opts = {
-            -- This Neovim data dir is shared between multiple users (via symlinks
-            -- into this home). Mason bakes the install root into generated
-            -- launchers and venv shebangs, so use the resolved real path instead
-            -- of the per-user ~/.local/share/nvim path. The real path is
-            -- group-traversable, so the artifacts work for every user.
-            install_root_dir = vim.fn.resolve(vim.fn.stdpath "data") .. "/mason",
-            ensure_installed = {
-                "ruff",
-                "basedpyright",
-                "stylua",
-                "shfmt",
-                "bash-language-server",
-            },
-        },
+        opts = function()
+            return {
+                -- This Neovim data dir is shared between multiple users (via symlinks
+                -- into this home). Mason bakes the install root into generated
+                -- launchers and venv shebangs, so use the resolved real path instead
+                -- of the per-user ~/.local/share/nvim path. The real path is
+                -- group-traversable, so the artifacts work for every user.
+                install_root_dir = vim.fn.resolve(vim.fn.stdpath "data") .. "/mason",
+                ensure_installed = require("configs.lsp").mason_packages(),
+            }
+        end,
     },
 }

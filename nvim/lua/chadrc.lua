@@ -90,6 +90,51 @@ M.ui = {
     tabufline = {
         lazyload = false,
     },
+    statusline = {
+        modules = {
+            lsp = function()
+                if not rawget(vim, "lsp") then
+                    return ""
+                end
+
+                local bufnr = vim.api.nvim_win_get_buf(vim.g.statusline_winid or 0)
+                local clients = vim.lsp.get_clients { bufnr = bufnr }
+                if #clients == 0 then
+                    return ""
+                end
+
+                table.sort(clients, function(a, b)
+                    if a.name == "null-ls" then
+                        return false
+                    end
+                    if b.name == "null-ls" then
+                        return true
+                    end
+                    return a.id < b.id
+                end)
+
+                local name = clients[1].name
+                if name == "null-ls" then
+                    local ok, sources = pcall(require, "null-ls.sources")
+                    if ok then
+                        local names = vim.tbl_map(
+                            function(s)
+                                return s.name
+                            end,
+                            sources.get_available(vim.bo[bufnr].filetype)
+                        )
+                        if #names > 0 then
+                            name = "null:" .. table.concat(names, ", ")
+                        end
+                    end
+                end
+
+                local label = (vim.o.columns > 100 and "   LSP ~ " .. name .. " ")
+                    or "   LSP "
+                return "%#St_Lsp#" .. label
+            end,
+        },
+    },
 }
 
 return M
