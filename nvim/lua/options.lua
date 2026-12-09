@@ -29,4 +29,3 @@ opt.diffopt:append { "algorithm:patience", "linematch:60" }
 if vim.fn.executable "rg" == 1 then
     o.grepprg = "rg --vimgrep"
 end
-
