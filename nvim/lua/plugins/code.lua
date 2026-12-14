@@ -15,6 +15,12 @@ return {
     },
 
     {
+        dir = vim.fn.stdpath "config" .. "/local_plugins/lsp-toggle.nvim",
+        name = "lsp-toggle",
+        lazy = false,
+    },
+
+    {
         "junegunn/vim-easy-align",
         init = function()
             vim.g.easy_align_delimiters = {

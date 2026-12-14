@@ -85,6 +85,10 @@ map("n", "<leader>li", function()
     vim.diagnostic.setloclist { severity = vim.g.lsp_severity }
 end, { desc = "Diagnostic loclist" })
 
+map("n", "<leader>lp", function()
+    require("lsp_toggle").pick()
+end, { desc = "Toggle LSP" })
+
 pcall(vim.keymap.del, "n", "<leader>ds")
 
 map("n", "<leader>la", function()

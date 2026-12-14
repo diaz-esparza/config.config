@@ -26,8 +26,11 @@ function M.setup()
         if next(lsp_cfg) ~= nil then
             vim.lsp.config(name, lsp_cfg)
         end
-        vim.lsp.enable(name)
     end
+
+    require("lsp_toggle").setup(vim.tbl_keys(servers), {
+        disabled = { pyrefly = true, ty = true, zuban = true },
+    })
 
     vim.api.nvim_create_autocmd("LspAttach", {
         group = vim.api.nvim_create_augroup("user_lsp_attach", { clear = true }),
@@ -37,7 +40,7 @@ function M.setup()
                 return
             end
 
-            -- basedpyright owns hover; ruff's copy is redundant.
+            -- basedpyright owns hover, so ruff's copy is redundant.
             if client.name == "ruff" then
                 client.server_capabilities.hoverProvider = false
             end

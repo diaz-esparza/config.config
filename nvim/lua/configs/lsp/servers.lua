@@ -30,6 +30,22 @@ return {
             },
         },
     },
+    pyrefly = {
+        cmd = { "pyrefly", "lsp" },
+        filetypes = { "python" },
+        root_markers = { "pyrefly.toml", "pyproject.toml", "uv.lock", ".git" },
+        init_options = {
+            analysis = {
+                showHoverGoToLinks = false,
+            },
+        },
+    },
+    ty = {
+        cmd = { "ty", "server" },
+        filetypes = { "python" },
+        root_markers = { "ty.toml", "pyproject.toml", "uv.lock", ".git" },
+    },
+    --
     bashls = {
         mason = { "bash-language-server", "shellcheck", "shfmt" },
     },
